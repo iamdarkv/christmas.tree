@@ -16,8 +16,8 @@ canvas{position:fixed;inset:0}
 #code b{display:inline-block;width:2.6em;font-weight:400;opacity:.35}
 #code .c{opacity:.45}
 #wish{position:fixed;right:4vw;top:42%;text-align:center;text-shadow:0 0 18px #ff9ccc}
-#title{font:clamp(28px,3.6vw,54px)/1.2 'Pinyon Script',cursive;min-height:1.2em}
-#to{font:clamp(13px,1.25vw,18px) 'Cormorant Garamond',serif;margin-top:8px;opacity:0;transition:opacity 1.5s}
+#title{font:clamp(38px,5vw,76px)/1.2 'Pinyon Script',cursive;min-height:1.2em}
+#to{font:clamp(17px,1.7vw,24px) 'Cormorant Garamond',serif;margin-top:12px;opacity:0;transition:opacity 1.5s}
 #to::before{content:"——  ✦  ——";display:block;font-size:.7em;opacity:.5;margin-bottom:10px}
 @media (orientation:portrait){
   #code{font-size:7px;top:64px}
@@ -118,4 +118,22 @@ function heart(t){
   const a = ease((t-10)/1.2); if(!a) return;
   const beat = 1 + .06*Math.sin(t*5), r = .0026*beat*a;
   for(let i=0;i<260;i++){
-    const u = i/260*TAU, fill =
+    const u = i/260*TAU, fill = i%3 ? 1 : (i*.618)%1;
+    const x = 16*Math.sin(u)**3, y = 13*Math.cos(u)-5*Math.cos(2*u)-2*Math.cos(3*u)-Math.cos(4*u);
+    const X = x*r*fill, Y = 1.01 + y*r*fill, Z = Math.sin(i*2.4)*.022*(1-fill*.5); // tim có độ dày
+    const [px,py,k] = proj(Math.hypot(X,Z), Math.atan2(Z,X) + t*.25, Y);
+    dot(px, py, 1.6*k, i%2, a*.8);
+  }
+}
+
+let start = performance.now();
+function frame(now){
+  const t = (now-start)/1000;
+  g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+  g.fillStyle = '#060209'; g.fillRect(0,0,W,H);
+  g.globalCompositeOperation = 'lighter';
+
+  g.save();
+  g.translate(W/2+panX, H/2+panY); g.scale(zoom, zoom); g.translate(-W/2, -H/2);
+  for(const s of stars)
+    dot(s.x*W, (s.y*H + t*s.s*3)%H
