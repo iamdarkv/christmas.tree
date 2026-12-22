@@ -1,4 +1,4 @@
-let NAME = new URLSearchParams(location.search).get('to') || 'Quỳnh Anh'; // đổi tên ở đây
+let NAME = new URLSearchParams(location.search).get('to') || 'iamdarkv'; // đổi tên ở đây
 
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 let W, H, S, CX, BY;
