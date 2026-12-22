@@ -1,5 +1,5 @@
 (function () {
-  let NAME = 'Quỳnh Anh'; // đổi tên ở đây
+  let NAME = 'iamdarkv'; // đổi tên ở đây
   try {
     const param = new URLSearchParams(window.location.search).get('to');
     if (param) NAME = param;
