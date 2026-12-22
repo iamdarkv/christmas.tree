@@ -1,0 +1,13 @@
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#060209;color:#f6dfea;cursor:grab;touch-action:none;user-select:none}
+nav{position:fixed;right:12px;top:12px;display:flex;gap:8px;z-index:2}
+button{width:40px;height:40px;border-radius:50%;border:1px solid #ff9ccc66;background:#1a0a16cc;color:#ffe6f2;font-size:19px;cursor:pointer}
+#code,#wish{pointer-events:none;transition:opacity .4s}
+canvas{position:fixed;inset:0}
+#code{position:fixed;left:3vw;top:5vh;font:clamp(9px,1.05vw,14px)/1.9 'JetBrains Mono',monospace;white-space:pre;color:#e9d5df}
+#code b{display:inline-block;width:2.6em;font-weight:400;opacity:.35}
+#code .c{opacity:.45}
+#wish{position:fixed;right:4vw;top:42%;text-align:center;text-shadow:0 0 18px #ff9ccc}
+#title{font:clamp(38px,5vw,76px)/1.2 'Pinyon Script',cursive;min-height:1.2em}
+#to{font:clamp(17px,1.7vw,24px) 'Cormorant Garamond',serif;margin-top:12px;opacity:0;transition:opacity 1.5s}
+#to::before{content:"——  ✦  ——";display:block
